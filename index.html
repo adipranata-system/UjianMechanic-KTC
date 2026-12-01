@@ -1766,7 +1766,43 @@
           '<p class="text-xs text-slate-500">Pilihlah salah satu pernyataan (A atau B) yang paling sesuai dengan tindakan Anda saat menghadapi situasi kerja berikut.</p>' +
           '</div>' +
           '<div class="space-y-4 pt-2">';
-// ... existing code ... -->
+
+        questions.forEach((item, idx) => {
+          const qId = 'm1_' + idx;
+          const selectedChoice = candidateData.answers[qId];
+          const isFlagged = candidateData.flagged[qId] === true;
+          const flagBtnClass = isFlagged ? 'bg-amber-100 text-amber-800 border-amber-300 font-bold' : 'bg-slate-100 text-slate-400 hover:text-amber-600 border-slate-200';
+
+          const aCardClass = selectedChoice === 'A' ? 'bg-amber-50 border-amber-500 text-slate-950 font-bold ring-1 ring-amber-500 shadow-xs' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300';
+          const aBadgeClass = selectedChoice === 'A' ? 'bg-amber-500 text-slate-950 font-black' : 'bg-slate-100 text-slate-700 border border-slate-200';
+
+          const bCardClass = selectedChoice === 'B' ? 'bg-amber-50 border-amber-500 text-slate-950 font-bold ring-1 ring-amber-500 shadow-xs' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300';
+          const bBadgeClass = selectedChoice === 'B' ? 'bg-amber-500 text-slate-950 font-black' : 'bg-slate-100 text-slate-700 border border-slate-200';
+
+          html += '<div id="qcard_1_' + idx + '" class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3">' +
+            '<div class="flex items-start justify-between gap-2.5">' +
+            '<div class="flex items-start gap-2.5">' +
+            '<span class="shrink-0 w-7 h-7 rounded-lg bg-purple-100 text-purple-800 text-xs font-bold flex items-center justify-center border border-purple-200 font-mono-code">#' + (idx + 1) + '</span>' +
+            '<p class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">' + item.scenario + '</p>' +
+            '</div>' +
+            '<button type="button" id="flag_btn_1_' + idx + '" onclick="toggleFlagQuestion(' + idx + ')" title="Tandai Ragu-ragu" class="shrink-0 w-8 h-8 rounded-xl border flex items-center justify-center transition ' + flagBtnClass + '">' +
+            '<i class="fa-solid fa-bookmark text-xs"></i>' +
+            '</button>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">' +
+            '<div id="m1_opt_a_' + idx + '" onclick="recordM1Answer(' + idx + ', \'A\')" class="p-4 rounded-xl border cursor-pointer transition text-xs sm:text-sm flex items-start gap-3 ' + aCardClass + '">' +
+            '<span id="m1_badge_a_' + idx + '" class="w-6 h-6 rounded-lg text-xs flex items-center justify-center font-black shrink-0 ' + aBadgeClass + '">A</span>' +
+            '<p class="leading-relaxed">' + item.a + '</p>' +
+            '</div>' +
+            '<div id="m1_opt_b_' + idx + '" onclick="recordM1Answer(' + idx + ', \'B\')" class="p-4 rounded-xl border cursor-pointer transition text-xs sm:text-sm flex items-start gap-3 ' + bCardClass + '">' +
+            '<span id="m1_badge_b_' + idx + '" class="w-6 h-6 rounded-lg text-xs flex items-center justify-center font-black shrink-0 ' + bBadgeClass + '">B</span>' +
+            '<p class="leading-relaxed">' + item.b + '</p>' +
+            '</div>' +
+            '</div>' +
+            '</div>';
+        });
+        html += '</div>';
+      }
       else if (tab === 2) {
         const questions = serverQuestionPackages.modul2 || [];
         html += '<div class="border-b border-slate-100 pb-3">' +
@@ -1777,7 +1813,39 @@
           '<p class="text-xs text-slate-500">Bacalah setiap kasus lapangan berikut dengan saksama, lalu pilih satu tindakan yang akan Anda ambil.</p>' +
           '</div>' +
           '<div class="space-y-4 pt-2">';
-// ... existing code ... -->
+
+        questions.forEach((item, idx) => {
+          const qId = 'm2_' + idx;
+          const selectedOptIdx = candidateData.answers[qId];
+          const isFlagged = candidateData.flagged[qId] === true;
+          const flagBtnClass = isFlagged ? 'bg-amber-100 text-amber-800 border-amber-300 font-bold' : 'bg-slate-100 text-slate-400 hover:text-amber-600 border-slate-200';
+
+          html += '<div id="qcard_2_' + idx + '" class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3">' +
+            '<div class="flex items-start justify-between gap-2.5">' +
+            '<div class="flex items-start gap-2.5">' +
+            '<span class="shrink-0 w-7 h-7 rounded-lg bg-blue-100 text-blue-800 text-xs font-bold flex items-center justify-center border border-blue-200 font-mono-code">#' + (idx + 1) + '</span>' +
+            '<p class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">' + item.q + '</p>' +
+            '</div>' +
+            '<button type="button" id="flag_btn_2_' + idx + '" onclick="toggleFlagQuestion(' + idx + ')" title="Tandai Ragu-ragu" class="shrink-0 w-8 h-8 rounded-xl border flex items-center justify-center transition ' + flagBtnClass + '">' +
+            '<i class="fa-solid fa-bookmark text-xs"></i>' +
+            '</button>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 gap-2 pt-2 border-t border-slate-200/80">';
+
+          (item.opts || []).forEach((opt, optIdx) => {
+            const isChecked = selectedOptIdx === optIdx;
+            const cardClass = isChecked ? 'bg-amber-50 border-amber-500 font-semibold text-slate-900 ring-1 ring-amber-500 shadow-xs' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300';
+
+            html += '<label data-qgroup="' + qId + '" onclick="recordOptionAnswer(2, ' + idx + ', ' + optIdx + ')" class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition text-xs sm:text-sm ' + cardClass + '">' +
+              '<input type="radio" name="' + qId + '" ' + (isChecked ? 'checked' : '') + ' class="mt-0.5 text-amber-600 focus:ring-0 bg-white border-slate-300">' +
+              '<span class="leading-relaxed">' + opt.t + '</span>' +
+              '</label>';
+          });
+
+          html += '</div></div>';
+        });
+        html += '</div>';
+      }
       else if (tab === 3) {
         const questions = serverQuestionPackages.modul3 || [];
         html += '<div class="border-b border-slate-100 pb-3">' +
@@ -1788,4 +1856,109 @@
           '<p class="text-xs text-slate-500">Pilihlah satu jawaban yang paling tepat berdasarkan prosedur keselamatan kerja di area workshop dan tambang.</p>' +
           '</div>' +
           '<div class="space-y-4 pt-2">';
-// ... existing code ... -->
+
+        questions.forEach((item, idx) => {
+          const qId = 'm3_' + idx;
+          const selectedOptIdx = candidateData.answers[qId];
+          const isFlagged = candidateData.flagged[qId] === true;
+          const flagBtnClass = isFlagged ? 'bg-amber-100 text-amber-800 border-amber-300 font-bold' : 'bg-slate-100 text-slate-400 hover:text-amber-600 border-slate-200';
+
+          html += '<div id="qcard_3_' + idx + '" class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3">' +
+            '<div class="flex items-start justify-between gap-2.5">' +
+            '<div class="flex items-start gap-2.5">' +
+            '<span class="shrink-0 w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center justify-center border border-emerald-200 font-mono-code">#' + (idx + 1) + '</span>' +
+            '<p class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">' + item.q + '</p>' +
+            '</div>' +
+            '<button type="button" id="flag_btn_3_' + idx + '" onclick="toggleFlagQuestion(' + idx + ')" title="Tandai Ragu-ragu" class="shrink-0 w-8 h-8 rounded-xl border flex items-center justify-center transition ' + flagBtnClass + '">' +
+            '<i class="fa-solid fa-bookmark text-xs"></i>' +
+            '</button>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 gap-2 pt-2 border-t border-slate-200/80">';
+
+          (item.opts || []).forEach((opt, optIdx) => {
+            const isChecked = selectedOptIdx === optIdx;
+            const cardClass = isChecked ? 'bg-amber-50 border-amber-500 font-semibold text-slate-900 ring-1 ring-amber-500 shadow-xs' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300';
+
+            html += '<label data-qgroup="' + qId + '" onclick="recordOptionAnswer(3, ' + idx + ', ' + optIdx + ')" class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition text-xs sm:text-sm ' + cardClass + '">' +
+              '<input type="radio" name="' + qId + '" ' + (isChecked ? 'checked' : '') + ' class="mt-0.5 text-amber-600 focus:ring-0 bg-white border-slate-300">' +
+              '<span class="leading-relaxed">' + opt.t + '</span>' +
+              '</label>';
+          });
+
+          html += '</div></div>';
+        });
+        html += '</div>';
+      }
+      else if (tab === 4) {
+        const questions = serverQuestionPackages.modul4 || [];
+        html += '<div class="border-b border-slate-100 pb-3">' +
+          '<span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-bold tracking-wider">' +
+          'Modul 4 &bull; Formasi: ' + candidateData.posisi + ' (50 Butir &bull; Durasi 50 Menit)' +
+          '</span>' +
+          '<h3 class="text-base sm:text-lg font-bold text-slate-900 mt-2">Kompetensi Teknis Spesifik Formasi, Analisis Skematik &amp; Troubleshooting Unit</h3>' +
+          '<p class="text-xs text-slate-500">Soal disusun analitis menguji pemahaman mendalam mengenai diagram sirkuit, pengujian tekanan parameter, serta logika pemecahan masalah kerusakan mekanis.</p>' +
+          '</div>' +
+          '<div class="space-y-4 pt-2">';
+
+        if (questions.length === 0) {
+          html += '<div class="p-8 text-center text-slate-500 text-xs">' +
+            '<i class="fa-solid fa-circle-notch fa-spin text-2xl text-amber-500 mb-2"></i>' +
+            '<p class="font-bold">Memuat paket soal teknis dari server...</p>' +
+            '</div>';
+        } else {
+          questions.forEach((item, idx) => {
+            const qId = 'm4_' + idx;
+            const selectedOptIdx = candidateData.answers[qId];
+            const isFlagged = candidateData.flagged[qId] === true;
+            const flagBtnClass = isFlagged ? 'bg-amber-100 text-amber-800 border-amber-300 font-bold' : 'bg-slate-100 text-slate-400 hover:text-amber-600 border-slate-200';
+
+            html += '<div id="qcard_4_' + idx + '" class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3">' +
+              '<div class="flex items-start justify-between gap-2.5">' +
+              '<div class="flex items-start gap-2.5">' +
+              '<span class="shrink-0 w-7 h-7 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold flex items-center justify-center border border-amber-200 font-mono-code">#' + (idx + 1) + '</span>' +
+              '<div class="space-y-2">' +
+              '<p class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">' + item.q + '</p>';
+
+            // Render SVG Diagram jika tersedia
+            if (item.diagram) {
+              html += '<div class="my-3 overflow-x-auto p-2 bg-slate-900 rounded-2xl border border-slate-800 flex items-center justify-center shadow-inner">' +
+                item.diagram +
+                '</div>';
+            }
+
+            // Render pertanyaan lanjutan setelah diagram jika ada
+            if (item.q_tail) {
+              html += '<p class="text-xs sm:text-sm font-bold text-amber-900 bg-amber-50/80 p-2.5 rounded-xl border border-amber-200 leading-relaxed">' +
+                item.q_tail +
+                '</p>';
+            }
+
+            html += '</div></div>' +
+              '<button type="button" id="flag_btn_4_' + idx + '" onclick="toggleFlagQuestion(' + idx + ')" title="Tandai Ragu-ragu" class="shrink-0 w-8 h-8 rounded-xl border flex items-center justify-center transition ' + flagBtnClass + '">' +
+              '<i class="fa-solid fa-bookmark text-xs"></i>' +
+              '</button>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 gap-2 pt-2 border-t border-slate-200/80">';
+
+            (item.opts || []).forEach((opt, optIdx) => {
+              const isChecked = selectedOptIdx === optIdx;
+              const cardClass = isChecked ? 'bg-amber-50 border-amber-500 font-semibold text-slate-900 ring-1 ring-amber-500 shadow-xs' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300';
+
+              html += '<label data-qgroup="' + qId + '" onclick="recordOptionAnswer(4, ' + idx + ', ' + optIdx + ')" class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition text-xs sm:text-sm ' + cardClass + '">' +
+                '<input type="radio" name="' + qId + '" ' + (isChecked ? 'checked' : '') + ' class="mt-0.5 text-amber-600 focus:ring-0 bg-white border-slate-300">' +
+                '<span class="leading-relaxed">' + opt.t + '</span>' +
+                '</label>';
+            });
+
+            html += '</div></div>';
+          });
+        }
+        html += '</div>';
+      }
+
+      container.innerHTML = html;
+      updateModuleAnsweredCounter();
+    }
+  </script>
+</body>
+</html>
